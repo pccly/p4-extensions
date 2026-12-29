@@ -4140,7 +4140,6 @@ var require_crc32$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_Crc32Probe = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var GenericWorker = require_GenericWorker();
 	var crc32 = require_crc32$1();
-	var utils = require_utils();
 	/**
 	* A worker which calculate the crc32 of the data flowing through.
 	* @constructor
@@ -4149,7 +4148,7 @@ var require_Crc32Probe = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		GenericWorker.call(this, "Crc32Probe");
 		this.withStreamInfo("crc32", 0);
 	}
-	utils.inherits(Crc32Probe, GenericWorker);
+	require_utils().inherits(Crc32Probe, GenericWorker);
 	/**
 	* @see GenericWorker.processChunk
 	*/
@@ -4430,8 +4429,6 @@ var require_trees = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var STORED_BLOCK = 0;
 	var STATIC_TREES = 1;
 	var DYN_TREES = 2;
-	var MIN_MATCH = 3;
-	var MAX_MATCH = 258;
 	var LENGTH_CODES = 29;
 	var LITERALS = 256;
 	var L_CODES = LITERALS + 1 + LENGTH_CODES;
@@ -4557,7 +4554,7 @@ var require_trees = /* @__PURE__ */ __commonJSMin(((exports) => {
 	zero(static_dtree);
 	var _dist_code = new Array(DIST_CODE_LEN);
 	zero(_dist_code);
-	var _length_code = new Array(MAX_MATCH - MIN_MATCH + 1);
+	var _length_code = new Array(256);
 	zero(_length_code);
 	var base_length = new Array(LENGTH_CODES);
 	zero(base_length);
@@ -9124,12 +9121,11 @@ var require_DataReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // ../../node_modules/.pnpm/jszip@3.10.1/node_modules/jszip/lib/reader/ArrayReader.js
 var require_ArrayReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var DataReader = require_DataReader();
-	var utils = require_utils();
 	function ArrayReader(data) {
 		DataReader.call(this, data);
 		for (var i = 0; i < this.data.length; i++) data[i] = data[i] & 255;
 	}
-	utils.inherits(ArrayReader, DataReader);
+	require_utils().inherits(ArrayReader, DataReader);
 	/**
 	* @see DataReader.byteAt
 	*/
@@ -9166,11 +9162,10 @@ var require_ArrayReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // ../../node_modules/.pnpm/jszip@3.10.1/node_modules/jszip/lib/reader/StringReader.js
 var require_StringReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var DataReader = require_DataReader();
-	var utils = require_utils();
 	function StringReader(data) {
 		DataReader.call(this, data);
 	}
-	utils.inherits(StringReader, DataReader);
+	require_utils().inherits(StringReader, DataReader);
 	/**
 	* @see DataReader.byteAt
 	*/
@@ -9203,11 +9198,10 @@ var require_StringReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // ../../node_modules/.pnpm/jszip@3.10.1/node_modules/jszip/lib/reader/Uint8ArrayReader.js
 var require_Uint8ArrayReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var ArrayReader = require_ArrayReader();
-	var utils = require_utils();
 	function Uint8ArrayReader(data) {
 		ArrayReader.call(this, data);
 	}
-	utils.inherits(Uint8ArrayReader, ArrayReader);
+	require_utils().inherits(Uint8ArrayReader, ArrayReader);
 	/**
 	* @see DataReader.readData
 	*/
@@ -9223,11 +9217,10 @@ var require_Uint8ArrayReader = /* @__PURE__ */ __commonJSMin(((exports, module) 
 // ../../node_modules/.pnpm/jszip@3.10.1/node_modules/jszip/lib/reader/NodeBufferReader.js
 var require_NodeBufferReader = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var Uint8ArrayReader = require_Uint8ArrayReader();
-	var utils = require_utils();
 	function NodeBufferReader(data) {
 		Uint8ArrayReader.call(this, data);
 	}
-	utils.inherits(NodeBufferReader, Uint8ArrayReader);
+	require_utils().inherits(NodeBufferReader, Uint8ArrayReader);
 	/**
 	* @see DataReader.readData
 	*/
@@ -9958,7 +9951,23 @@ var UNCLEAR_CODE = [
 	/createElement\(\s*[^"'`\s)]/,
 	/\bsetTimeout\(\s*["'`]/
 ];
-var INVISIBLE = /[\u00ad\u200b\u200e\u200f\u2028\u2029\u202a-\u202e\u2060-\u2069\ufeff]/;
+var INVISIBLE = /[\p{Default_Ignorable_Code_Point}\u2028\u2029\u2066-\u2069\u2800\ufeff]/u;
+var EMOJI = /\p{Extended_Pictographic}[\ufe0e\ufe0f]?\p{Emoji_Modifier}?/u.source;
+var JOINED = /[\p{Script=Arabic}\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Gurmukhi}\p{Script=Gujarati}\p{Script=Oriya}\p{Script=Tamil}\p{Script=Telugu}\p{Script=Kannada}\p{Script=Malayalam}\p{Script=Sinhala}]/u.source;
+var VIRAMA = /[\u094d\u09cd\u0a4d\u0acd\u0b4d\u0bcd\u0c4d\u0ccd\u0d4d\u0dca]/u.source;
+var FLAGS = [
+	"gbeng",
+	"gbsct",
+	"gbwls"
+].map((region) => String.fromCodePoint(127988, ...[...region].map((letter) => 917504 + letter.charCodeAt(0)), 917631));
+var VISIBLE = new RegExp([
+	...FLAGS,
+	`${EMOJI}(?:\\u200d${EMOJI})*`,
+	"[0-9#*]\\ufe0f\\u20e3",
+	`(?<=${JOINED})[\\u200c\\u200d](?=${JOINED})`,
+	`(?<=${VIRAMA})[\\u200c\\u200d]`,
+	"(?<=(?=\\p{L})\\p{Script=Arabic})\\u200d"
+].join("|"), "gu");
 var PERMISSION_USE = {
 	notifications: /\bP4\.notify\b/,
 	tabs: /\bP4\.openTab\b/,
@@ -9986,7 +9995,7 @@ function submissionChecks(fields, listed) {
 	const details = detailsProblem(fields, listed);
 	const secret = findLine(fields, /./, (line) => SECRETS.some((pattern) => pattern.test(line)));
 	const packed = findLine(fields, /\.(?:js|css|html)$/, (line) => line.length > MAX_LINE);
-	const invisible = findLine(fields, /./, (line) => INVISIBLE.test(line));
+	const invisible = findLine(fields, /./, (line) => INVISIBLE.test(line.replace(VISIBLE, "")));
 	const longData = findLine(fields, /\.(?:json|svg|txt|md)$/, (line) => line.length > MAX_LINE);
 	const unclear = findLine(fields, /\.js$/, (line) => UNCLEAR_CODE.some((pattern) => pattern.test(line)));
 	const hidden = findLine(fields, /\.(?:js|html)$/, (line) => HIDDEN_CODE.some((pattern) => pattern.test(line)));

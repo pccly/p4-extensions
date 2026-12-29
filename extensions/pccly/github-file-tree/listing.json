@@ -1,0 +1,5 @@
+{
+  "about": "Every file of the repository sits beside the page. Folders stay open while you move between files, and the search box finds a file by name or path.\n\nIt reads the file list from GitHub's public API, so it works on public repositories.",
+  "changes": "",
+  "reviewed": "2026-12-29"
+}

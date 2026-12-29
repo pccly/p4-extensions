@@ -1,0 +1,14 @@
+{
+  "name": "GitHub file tree",
+  "description": "Adds a sidebar with the repository's files",
+  "version": "1.0.0",
+  "matches": ["https://github.com/*"],
+  "connect": ["api.github.com"],
+  "scripts": ["tree.js", "main.js"],
+  "styles": ["page.css"],
+  "demo": {
+    "page": "demo/repo.html",
+    "url": "https://github.com/acme/rocket",
+    "responses": "demo/responses.json"
+  }
+}

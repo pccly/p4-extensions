@@ -1,0 +1,23 @@
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  z-index: 1000;
+  background: #3366cc;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.reading-progress[hidden] {
+  display: none;
+}
+.reading-time {
+  width: fit-content;
+  margin: 8px 0 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #eaf3ff;
+  color: #3366cc;
+  font:
+    600 14px/1.5 system-ui,
+    sans-serif;
+}

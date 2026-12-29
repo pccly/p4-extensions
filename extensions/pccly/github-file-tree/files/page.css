@@ -1,0 +1,13 @@
+body {
+  transition: padding-left 200ms ease;
+}
+
+.has-file-tree body {
+  padding-left: 280px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "https://api.github.com/repos/acme/rocket/git/trees/HEAD?recursive=1": {
+    "tree": [
+      { "type": "blob", "path": "README.md" },
+      { "type": "blob", "path": "package.json" },
+      { "type": "blob", "path": "docs/launch.md" },
+      { "type": "blob", "path": "docs/landing.md" },
+      { "type": "blob", "path": "src/engine/burn.ts" },
+      { "type": "blob", "path": "src/engine/fuel.ts" },
+      { "type": "blob", "path": "src/index.ts" }
+    ]
+  }
+}

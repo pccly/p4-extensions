@@ -1,0 +1,31 @@
+name: Submit an extension
+description: Send an extension you made with P4 Code, or a new version of one
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start in P4 Code: open **Marketplace**, then **Your page**, and choose **Submit**. P4 Code checks your extension and saves a zip file.
+  - type: textarea
+    id: file
+    attributes:
+      label: Zip file
+      description: Drop the zip file P4 Code saved in your downloads here.
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note for the reviewer
+      description: Say why it needs the sites and permissions it asks for.
+    validations:
+      required: false
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send it
+      options:
+        - label: I made this or may share it, and others may use and change it under the MIT license.
+          required: true
+        - label: I understand that this extension and its code become public under my GitHub name.
+          required: true

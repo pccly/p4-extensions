@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  background: #14161a !important;
+}
+#hnmain {
+  width: min(100%, 1040px) !important;
+  background: #1c1f25 !important;
+}
+#hnmain td[bgcolor] {
+  background: #262a32 !important;
+}
+body,
+td,
+.title,
+.comment,
+.default,
+.pagetop,
+.admin td {
+  font-family: system-ui, sans-serif !important;
+  font-size: 15px !important;
+  color: #c9ced6 !important;
+}
+a:link,
+.commtext {
+  color: #e4e7ec !important;
+}
+a:visited {
+  color: #9aa3b0 !important;
+}
+.pagetop a,
+.hnname a,
+a:hover {
+  color: #ff8a3d !important;
+}
+.subtext,
+.subtext a,
+.comhead,
+.comhead a,
+.rank,
+.sitestr {
+  color: #9aa3b0 !important;
+  font-size: 12px !important;
+}
+.toptext,
+textarea,
+input {
+  background: #14161a !important;
+  color: #e4e7ec !important;
+  border: 1px solid #3a404b !important;
+}
+.commtext {
+  line-height: 1.55 !important;
+  max-width: 70ch;
+}

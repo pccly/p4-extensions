@@ -1,0 +1,13 @@
+{
+  "name": "Hacker News night",
+  "description": "Dark, wider Hacker News pages with larger text",
+  "version": "1.0.0",
+  "matches": ["https://news.ycombinator.com/*"],
+  "scripts": [],
+  "styles": ["night.css"],
+  "runAt": "document_start",
+  "demo": {
+    "page": "demo.html",
+    "url": "https://news.ycombinator.com/"
+  }
+}

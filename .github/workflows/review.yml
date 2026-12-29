@@ -1,0 +1,40 @@
+name: Approve or reject
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  review:
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'submission') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+      (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/reject'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: main
+      queue: max
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      listed: ${{ steps.review.outputs.listed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - id: review
+        run: node tools/review.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+  publish:
+    needs: review
+    if: needs.review.outputs.listed == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish.yml

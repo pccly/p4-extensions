@@ -1,0 +1,18 @@
+name: Report an extension
+description: Something is broken, misleading or unsafe
+labels: [report]
+body:
+  - type: input
+    id: extension
+    attributes:
+      label: Extension and version
+      placeholder: octocat/file-tree 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: Everyone can read this. Leave out passwords and private pages. For a security problem, use the Security tab of this repository instead.
+    validations:
+      required: true

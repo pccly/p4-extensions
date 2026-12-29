@@ -1,0 +1,13 @@
+{
+  "name": "Wikipedia reading tools",
+  "description": "Adds a progress bar, a reading time and J and K to move between sections",
+  "version": "1.0.0",
+  "matches": ["https://*.wikipedia.org/wiki/*"],
+  "permissions": ["menu"],
+  "scripts": ["main.js"],
+  "styles": ["reading.css"],
+  "demo": {
+    "page": "demo.html",
+    "url": "https://en.wikipedia.org/wiki/Lighthouse"
+  }
+}
